@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 6.3 - Ensamblado Geolocalización</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="manifest" href="./manifest.json" />
+</head>
+<body>
+  <main class="contenedor">
+    <h1>Reporte con Geolocalización Consciente</h1>
+
+    <button id="btnAdjuntarUbicacion" type="button" class="btn-primario">
+      Adjuntar mi ubicación
+    </button>
+
+    <section id="tarjetaPrePermiso" class="tarjeta oculto">
+      <h2>¿Por qué necesitamos tu ubicación?</h2>
+      <p>
+        Usaremos tu ubicación actual para registrar el punto exacto del reporte y calcular
+        la precisión de la señal.
+      </p>
+      <div class="acciones">
+        <button id="btnConfirmarUbicacion" type="button" class="btn-primario">
+          Confirmar y leer ubicación
+        </button>
+        <button id="btnCancelarPrePermiso" type="button" class="btn-secundario">
+          Usar zona manual
+        </button>
+      </div>
+    </section>
+
+    <p id="estadoCarga" class="estado-carga"></p>
+    <p id="mensajeError" class="mensaje-error"></p>
+
+    <section class="tarjeta">
+      <h2>Calidad de señal y coordenadas</h2>
+      <p id="indicadorSenal" class="senal">Sin lectura aún</p>
+      <pre id="resultadoCoordenadas" class="codigo">{}</pre>
+    </section>
+
+    <section id="panelFallbackManual" class="tarjeta oculto">
+      <h2>Selector manual de zona (Plan B)</h2>
+      <label for="zonaManual">Selecciona tu zona:</label>
+      <select id="zonaManual">
+        <option value="Centro">Zona Centro</option>
+        <option value="Norte">Zona Norte</option>
+        <option value="Sur">Zona Sur</option>
+        <option value="Poniente">Zona Poniente</option>
+      </select>
+      <p id="guiaReactivarPermiso" class="guia oculto">
+        Para reactivar el permiso: haz clic en el ícono de ajustes o candado junto a la URL
+        en tu navegador, cambia <strong>Ubicación</strong> a <strong>Permitir</strong> y vuelve
+        a pulsar <strong>Adjuntar mi ubicación</strong>.
+      </p>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Formulario de reporte</h2>
+      <form id="formReporte">
+        <label for="descripcion">Descripción del reporte:</label>
+        <input id="descripcion" type="text" required placeholder="Ej. Fuga o incidencia" />
+        <button type="submit" class="btn-primario">Enviar reporte</button>
+      </form>
+      <pre id="salidaPaquete" class="codigo">{}</pre>
+    </section>
+  </main>
+
+  <!-- 1. Primero geo-helper.js, luego app.js -->
+  <script src="./geo-helper.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
